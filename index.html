@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vienna e Bratislava · programma di viaggio</title>
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<style>
+  :root{--bg:#f6f4ef;--card:#fff;--ink:#1d2433;--muted:#5c667a;--line:#e4e0d7;--navy:#1f3a5f;--red:#b92f39;--green:#2e7d4f;--violet:#6b4aa0;--amber:#9a6210;--amber-bg:#fbf1de}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 16px 56px}
+  header{background:var(--navy);color:#fff;border-radius:14px;padding:28px 26px}
+  h1{margin:0 0 6px;font-size:32px;line-height:1.2}
+  header p{margin:0}
+  h2{font-size:23px;margin:40px 0 12px;color:var(--navy)}
+  a{color:var(--navy)}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  button{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border:1px solid #b9c2d0;border-radius:8px;background:#fff;color:var(--navy);cursor:pointer}
+  button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  button:focus-visible,a:focus-visible{outline:3px solid #e0a030;outline-offset:2px}
+  #map{height:520px;border:1px solid var(--line);border-radius:12px;background:#e8eae6;z-index:0}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:10px 0 0;padding:0;list-style:none}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+  .pin{display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid #fff;color:#fff;font:700 13px/1 sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.45)}
+  .leaflet-popup-content{font-size:14px;line-height:1.45}
+  .day,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+  .day h3{margin:0;padding:13px 18px;border-bottom:1px solid var(--line);font-size:17px}
+  .day h3 span{color:var(--red);margin-right:10px}
+  .day dl{margin:0;padding:10px 18px 14px;display:grid;grid-template-columns:108px 1fr;gap:10px 14px}
+  dt{font-weight:600;color:var(--navy)} dd{margin:0}
+  .card{padding:6px 18px;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+  tr:last-child>*{border-bottom:0}
+  .note{background:var(--amber-bg);border-radius:8px;padding:10px 14px;font-size:15px}
+  footer{margin-top:32px;font-size:14px;color:var(--muted)}
+  @media(max-width:560px){h1{font-size:27px}#map{height:430px}.day dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
+  @media print{.bar{display:none}.day{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Vienna e Bratislava</h1>
+  <p>Da lunedì 28 dicembre 2026 a venerdì 1 gennaio 2027</p>
+</header>
+
+<h2>Mappa</h2>
+<div class="bar" role="group" aria-label="Zona della mappa">
+  <button data-v="all" aria-pressed="true">Tutto il viaggio</button>
+  <button data-v="vie" aria-pressed="false">Vienna</button>
+  <button data-v="bts" aria-pressed="false">Bratislava</button>
+  <button data-v="gite" aria-pressed="false">Gite</button>
+</div>
+<div id="map" role="region" aria-label="Mappa di Vienna, Bratislava e dintorni"><noscript>La mappa richiede JavaScript.</noscript></div>
+<ul class="legend">
+  <li><i style="background:#b92f39"></i>Alloggi</li>
+  <li><i style="background:#1f3a5f"></i>Da vedere</li>
+  <li><i style="background:#9a6210"></i>Caffè</li>
+  <li><i style="background:#2e7d4f"></i>Stazioni e aeroporti</li>
+  <li><i style="background:#6b4aa0"></i>Gite del 31 dicembre</li>
+</ul>
+
+<h2>Programma</h2>
+
+<section class="day"><h3><span>Lun 28/12</span>Malpensa → Vienna</h3><dl>
+  <dt>14:20</dt><dd>Volo <strong>FR215</strong> da Milano Malpensa a Vienna</dd>
+  <dt>15:50</dt><dd>Arrivo a Vienna. Railjet o <strong>REX7</strong> diretto fino a Wien Hauptbahnhof. Non prendere la S7: per lavori si ferma a St. Marx</dd>
+  <dt>~16:45</dt><dd>Check-in al <strong>Motel One Wien-Hauptbahnhof</strong>, a piedi dalla stazione</dd>
+  <dt>Sera</dt><dd>U1 da Hauptbahnhof a Stephansplatz (5 min): Stephansdom, Graben e Kohlmarkt, Hofburg. Sosta al <strong>Café Landtmann</strong>, storico caffè del 1873 accanto al Burgtheater. Mercatino di Natale al <strong>Belvedere Superiore</strong> (10:00–21:00, fino al 31/12); quello di Rathausplatz ha chiuso il 26/12</dd>
+</dl></section>
+
+<section class="day"><h3><span>Mar 29/12</span>Vienna → Bratislava e Devín</h3><dl>
+  <dt>08:00</dt><dd>Colazione al <strong>Café Goldegg</strong>, caffè viennese classico a circa 10 minuti a piedi dall'hotel</dd>
+  <dt>09:00</dt><dd><strong>Giardini del Belvedere</strong>, ingresso libero: dal Belvedere Superiore si scende nel giardino barocco fino al Belvedere Inferiore. Facoltativo: <em>Il bacio</em> di Klimt al Belvedere Superiore (~1 h, a pagamento)</dd>
+  <dt>10:00</dt><dd>Ritorno verso la stazione attraverso lo <strong>Schweizergarten</strong></dd>
+  <dt>11:14</dt><dd>Treno <strong>REX 8</strong> da Wien Hauptbahnhof a Bratislava hlavná stanica (56 min, ~12,70 €)</dd>
+  <dt>12:10</dt><dd>Arrivo a Bratislava e deposito dei bagagli</dd>
+  <dt>~13:00</dt><dd>Bus 29 per il <strong>Castello di Devín</strong> (~30 min), alla confluenza tra Danubio e Morava. Aperto 10:00–16:00, <strong>ultimo ingresso 15:15</strong>, 6 €. È l'unico giorno utile: è chiuso il 31/12 e l'1/1</dd>
+  <dt>~16:00</dt><dd>Rientro in centro e check-in nell'appartamento</dd>
+  <dt>Sera</dt><dd>Porta di San Michele, Piazza Principale e mercatino di Natale (10:00–22:00, fino al 3/1). Poi la terrazza <strong>UFO</strong> sul Ponte SNP (10:00–23:00, ~12,50 €, forse 15 € durante le feste)</dd>
+</dl></section>
+
+<section class="day"><h3><span>Mer 30/12</span>Bratislava</h3><dl>
+  <dt>Mattina</dt><dd><strong>Castello di Bratislava</strong> (museo 10:00–18:00, ultimo ingresso 17:00) e <strong>Cattedrale di San Martino</strong></dd>
+  <dt>Pomeriggio</dt><dd><strong>Chiesa Blu</strong> e passeggiata sul lungo Danubio</dd>
+</dl></section>
+
+<section class="day"><h3><span>Gio 31/12</span>Gita fuori porta e Capodanno</h3><dl>
+  <dt>Mattina</dt><dd>Check-out dall'appartamento entro le 10:00, poi una gita a scelta</dd>
+  <dt>Opzione 1</dt><dd><strong>Trnava</strong>, la "piccola Roma" slovacca (consigliata). Treno da Bratislava hlavná stanica, ~30–45 min. Trojičné námestie, Torre civica, Cattedrale di San Giovanni Battista, Basilica di San Nicola e mura cittadine</dd>
+  <dt>Opzione 2</dt><dd><strong>Győr</strong>, in Ungheria. Bus, ~1 h. Centro barocco sul fiume, cattedrale e piazze pedonali. Si paga in fiorini, ma la carta si usa quasi ovunque</dd>
+  <dt>Opzione 3</dt><dd><strong>Modra e i Piccoli Carpazi</strong>. Bus, ~45 min. Vino e ceramica, abbinabile al castello di Červený Kameň. Durante le feste cantine e castello potrebbero essere chiusi: verificare prima</dd>
+  <dt>Pomeriggio</dt><dd>Rientro presto: treni e bus possono avere orari ridotti</dd>
+  <dt>Sera</dt><dd>Capodanno a Bratislava</dd>
+</dl></section>
+
+<section class="day"><h3><span>Ven 01/01</span>Bratislava → Malpensa</h3><dl>
+  <dt>~10:30</dt><dd>Bolt o taxi per l'aeroporto (15–20 €): il 1° gennaio i bus passano poco</dd>
+  <dt>13:00</dt><dd>Volo <strong>FR5837</strong> da Bratislava a Milano Malpensa</dd>
+  <dt>14:35</dt><dd>Arrivo a Malpensa</dd>
+</dl></section>
+
+<h2>Treni da Vienna a Bratislava</h2>
+<div class="card"><table>
+  <tr><th>Linea</th><th>Partenze da Wien Hbf</th><th>Arrivo</th><th>Durata</th></tr>
+  <tr><td><strong>REX 8</strong> via Marchegg</td><td>Ogni ora al minuto :14</td><td>Bratislava hlavná stanica, più comoda per il centro</td><td>56 min</td></tr>
+  <tr><td><strong>REX 6</strong> via Kittsee</td><td>Ogni ora, circa al minuto :45</td><td>Bratislava-Petržalka, sulla riva sud del Danubio</td><td>~59 min</td></tr>
+</table></div>
+
+<h2>Utile da sapere</h2>
+<div class="card"><table>
+  <tr><th>Moneta</th><td>Euro in Austria e Slovacchia, fiorino in Ungheria</td></tr>
+  <tr><th>Aeroporto di Bratislava</th><td>Bus 61 dalla stazione centrale (~20 min), oppure Bolt o taxi</td></tr>
+  <tr><th>1° gennaio</th><td>Molti negozi e locali chiusi, trasporti con orario festivo</td></tr>
+  <tr><th>Orari dei treni</th><td><a href="https://www.oebb.at/">ÖBB</a> e <a href="https://www.zssk.sk/">ZSSK</a></td></tr>
+</table></div>
+
+<footer>Aggiornato al 26 dicembre 2026. Orari e prezzi possono cambiare: verificarli prima della visita.</footer>
+</div>
+
+<script src="leaflet/leaflet.js"></script>
+<script>
+const C={a:'#b92f39',v:'#1f3a5f',c:'#9a6210',t:'#2e7d4f',g:'#6b4aa0'};
+// zona, tipo, simbolo, lat, lon, nome, descrizione
+const P=[
+['vie','a','H',48.18383,16.37880,'Motel One Wien-Hauptbahnhof','Hotel, notte del 28/12'],
+['vie','v','1',48.20849,16.37312,'Stephansdom','Lun 28/12, sera'],
+['vie','v','2',48.20836,16.37020,'Graben e Kohlmarkt','Lun 28/12, sera'],
+['vie','v','3',48.20632,16.36562,'Hofburg','Lun 28/12, sera'],
+['vie','v','4',48.19153,16.38095,'Belvedere Superiore','Mercatino di Natale, giardini e Klimt'],
+['vie','v','5',48.19675,16.37913,'Belvedere Inferiore','Mar 29/12, mattina'],
+['vie','v','6',48.18606,16.38505,'Schweizergarten','Mar 29/12, mattina'],
+['vie','c','C',48.21156,16.36144,'Café Landtmann','Lun 28/12, sera. Universitätsring 4'],
+['vie','c','C',48.18969,16.37612,'Café Goldegg','Mar 29/12, colazione. Argentinierstraße 49'],
+['vie','t','T',48.18498,16.37793,'Wien Hauptbahnhof','Treni per Bratislava'],
+['','t','✈',48.11980,16.56300,'Aeroporto di Vienna','Arrivo lun 28/12, 15:50'],
+['bts','a','A',48.15340,17.12495,'Appartamento','Karadžičova 45, notti del 29 e 30/12'],
+['bts','v','1',48.14516,17.10673,'Porta di San Michele','Mar 29/12, sera'],
+['bts','v','2',48.14346,17.10824,'Piazza Principale','Mar 29/12, sera. Mercatino di Natale'],
+['bts','v','3',48.13767,17.10455,'Ponte SNP e terrazza UFO','Mar 29/12, sera'],
+['bts','v','4',48.14258,17.10046,'Castello di Bratislava','Mer 30/12, mattina'],
+['bts','v','5',48.14197,17.10488,'Cattedrale di San Martino','Mer 30/12, mattina'],
+['bts','v','6',48.14336,17.11674,'Chiesa Blu','Mer 30/12, pomeriggio'],
+['bts','t','T',48.15879,17.10602,'Bratislava hlavná stanica','Stazione centrale'],
+['','t','✈',48.17084,17.21004,'Aeroporto di Bratislava','Partenza ven 01/01, 13:00'],
+['gite','v','7',48.17310,16.98036,'Castello di Devín','Mar 29/12, pomeriggio. Bus 29'],
+['gite','g','1',48.37751,17.58582,'Trnava','Opzione 1, consigliata'],
+['gite','g','2',47.68350,17.63428,'Győr','Opzione 2'],
+['gite','g','3',48.33572,17.30878,'Modra','Opzione 3']
+];
+const map=L.map('map',{scrollWheelZoom:false});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+P.forEach(([z,t,s,lat,lon,n,d])=>{
+  const k=t==='a'?34:26;
+  L.marker([lat,lon],{title:n,alt:n,zIndexOffset:t==='a'?1000:0,icon:L.divIcon({className:'',iconSize:[k,k],html:`<div class="pin" style="width:${k}px;height:${k}px;background:${C[t]}">${s}</div>`})})
+   .addTo(map).bindPopup(`<strong>${n}</strong><br>${d}<br><a href="https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}" target="_blank" rel="noopener">Apri in OpenStreetMap</a>`);
+});
+function show(v){
+  map.fitBounds(P.filter(p=>v==='all'||p[0]===v).map(p=>[p[3],p[4]]),{padding:[35,35],animate:false});
+  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+show(['vie','bts','gite'].includes(location.hash.slice(1))?location.hash.slice(1):'all');
+</script>
+</body>
+</html>
