@@ -21,6 +21,8 @@
   button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
   button:focus-visible,a:focus-visible{outline:3px solid #e0a030;outline-offset:2px}
   #map{height:520px;border:1px solid var(--line);border-radius:12px;background:#e8eae6;z-index:0}
+  #gps{margin:8px 0 0;font-size:15px} #gps:empty{display:none}
+  .leaflet-bar button.loc{display:flex;align-items:center;justify-content:center;width:40px;height:40px;min-height:0;padding:0;border:0;border-radius:2px}
   .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin:10px 0 0;padding:0;list-style:none}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
   .pin{display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid #fff;color:#fff;font:700 13px/1 sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.45)}
@@ -49,12 +51,11 @@
 
 <h2>Mappa</h2>
 <div class="bar" role="group" aria-label="Zona della mappa">
-  <button data-v="all" aria-pressed="true">Tutto il viaggio</button>
-  <button data-v="vie" aria-pressed="false">Vienna</button>
+  <button data-v="vie" aria-pressed="true">Vienna</button>
   <button data-v="bts" aria-pressed="false">Bratislava</button>
-  <button data-v="gite" aria-pressed="false">Gite</button>
 </div>
 <div id="map" role="region" aria-label="Mappa di Vienna, Bratislava e dintorni"><noscript>La mappa richiede JavaScript.</noscript></div>
+<p id="gps" role="status"></p>
 <ul class="legend">
   <li><i style="background:#b92f39"></i>Alloggi</li>
   <li><i style="background:#1f3a5f"></i>Da vedere</li>
@@ -158,12 +159,51 @@ P.forEach(([z,t,s,lat,lon,n,d])=>{
   L.marker([lat,lon],{title:n,alt:n,zIndexOffset:t==='a'?1000:0,icon:L.divIcon({className:'',iconSize:[k,k],html:`<div class="pin" style="width:${k}px;height:${k}px;background:${C[t]}">${s}</div>`})})
    .addTo(map).bindPopup(`<strong>${n}</strong><br>${d}<br><a href="https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}" target="_blank" rel="noopener">Apri in OpenStreetMap</a>`);
 });
+// Posizione GPS: resta nel browser, la pagina non la invia né la salva
+const gps=document.getElementById('gps');
+let on=false,follow=false,dot,ring,btn;
+const Loc=L.Control.extend({options:{position:'topleft'},onAdd(){
+  const d=L.DomUtil.create('div','leaflet-bar');
+  btn=L.DomUtil.create('button','loc',d);
+  btn.type='button';btn.title='Mostra la mia posizione';
+  btn.setAttribute('aria-label',btn.title);btn.setAttribute('aria-pressed','false');
+  btn.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg>';
+  L.DomEvent.disableClickPropagation(d);
+  btn.onclick=()=>on?stop(''):start();
+  return d;
+}});
+map.addControl(new Loc());
+function start(){
+  on=follow=true;btn.setAttribute('aria-pressed','true');
+  gps.textContent='Ricerca della posizione…';
+  map.locate({watch:true,enableHighAccuracy:true,timeout:20000,maximumAge:10000});
+}
+function stop(msg){
+  map.stopLocate();on=follow=false;btn.setAttribute('aria-pressed','false');
+  if(dot){dot.remove();ring.remove();dot=ring=null}
+  gps.textContent=msg;
+}
+map.on('locationfound',e=>{
+  if(!on)return;
+  if(dot){dot.setLatLng(e.latlng);ring.setLatLng(e.latlng).setRadius(e.accuracy)}
+  else{
+    ring=L.circle(e.latlng,{radius:e.accuracy,color:'#1a73e8',weight:1,fillOpacity:.12,interactive:false}).addTo(map);
+    dot=L.circleMarker(e.latlng,{radius:8,color:'#fff',weight:3,fillColor:'#1a73e8',fillOpacity:1}).addTo(map).bindPopup('Sei qui');
+  }
+  gps.textContent=`Posizione trovata, precisione circa ${Math.round(e.accuracy)} m. Tocca di nuovo il pulsante per disattivarla.`;
+  if(follow){follow=false;map.setView(e.latlng,Math.max(map.getZoom(),16))}
+});
+map.on('locationerror',e=>{
+  if(!on||(dot&&e.code!==1))return;
+  stop(e.code===1?'Accesso alla posizione negato. Puoi consentirlo nelle impostazioni del browser.':'Posizione non disponibile. Riprova, meglio se all\'aperto.');
+});
 function show(v){
-  map.fitBounds(P.filter(p=>v==='all'||p[0]===v).map(p=>[p[3],p[4]]),{padding:[35,35],animate:false});
+  follow=false;
+  map.fitBounds(P.filter(p=>p[0]===v).map(p=>[p[3],p[4]]),{padding:[35,35],animate:false});
   document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
 }
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
-show(['vie','bts','gite'].includes(location.hash.slice(1))?location.hash.slice(1):'all');
+show(location.hash==='#bts'?'bts':'vie');
 </script>
 </body>
 </html>
