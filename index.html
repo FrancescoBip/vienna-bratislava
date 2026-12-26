@@ -38,7 +38,18 @@
   tr:last-child>*{border-bottom:0}
   .note{background:var(--amber-bg);border-radius:8px;padding:10px 14px;font-size:15px}
   footer{margin-top:32px;font-size:14px;color:var(--muted)}
-  @media(max-width:560px){h1{font-size:27px}#map{height:430px}.day dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
+  .giu{display:none}
+  @media screen and (max-width:700px),screen and (max-height:500px){
+    .wrap{padding-top:0;max-width:none}
+    header,.maph{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%)}
+    .mapbox{position:relative;margin:0 -16px}
+    #map{height:calc(100vh - 44px);height:calc(100svh - 44px);border:0;border-radius:0}
+    .mapbox .bar{position:absolute;z-index:2;top:10px;right:10px;margin:0;gap:6px;flex-wrap:nowrap}
+    .mapbox .bar button{padding:6px 11px;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+    #gps{position:absolute;z-index:2;left:10px;right:10px;bottom:44px;margin:0;padding:8px 12px;border-radius:8px;background:#fff;font-size:14px;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+    .giu{display:flex;align-items:center;justify-content:center;height:44px;font-weight:600;text-decoration:none}
+  }
+  @media(max-width:560px){.day dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
   @media print{.bar{display:none}.day{break-inside:avoid}}
 </style>
 </head>
@@ -49,13 +60,17 @@
   <p>Da lunedì 28 dicembre 2026 a venerdì 1 gennaio 2027</p>
 </header>
 
-<h2>Mappa</h2>
-<div class="bar" role="group" aria-label="Zona della mappa">
+<h2 class="maph">Mappa</h2>
+<div class="mapbox">
+<div class="bar" role="group" aria-label="Zona e tipo di mappa">
   <button data-v="vie" aria-pressed="true">Vienna</button>
   <button data-v="bts" aria-pressed="false">Bratislava</button>
+  <button id="topo" aria-pressed="false" title="Mappa topografica OpenTopoMap">Topo</button>
 </div>
 <div id="map" role="region" aria-label="Mappa di Vienna, Bratislava e dintorni"><noscript>La mappa richiede JavaScript.</noscript></div>
 <p id="gps" role="status"></p>
+</div>
+<a class="giu" href="#programma">Programma ↓</a>
 <ul class="legend">
   <li><i style="background:#b92f39"></i>Alloggi</li>
   <li><i style="background:#1f3a5f"></i>Da vedere</li>
@@ -64,7 +79,7 @@
   <li><i style="background:#6b4aa0"></i>Gite del 31 dicembre</li>
 </ul>
 
-<h2>Programma</h2>
+<h2 id="programma">Programma</h2>
 
 <section class="day"><h3><span>Lun 28/12</span>Malpensa → Vienna</h3><dl>
   <dt>14:20</dt><dd>Volo <strong>FR215</strong> da Milano Malpensa a Vienna</dd>
@@ -153,7 +168,14 @@ const P=[
 ['gite','g','3',48.33572,17.30878,'Modra','Opzione 3']
 ];
 const map=L.map('map',{scrollWheelZoom:false});
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+const OSM='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const strade=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:OSM}).addTo(map);
+const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:19,maxNativeZoom:17,attribution:OSM+', SRTM | <a href="https://opentopomap.org">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC-BY-SA</a>)'});
+document.getElementById('topo').onclick=e=>{
+  const si=!map.hasLayer(topo);
+  map.removeLayer(si?strade:topo);map.addLayer(si?topo:strade);
+  e.currentTarget.setAttribute('aria-pressed',si);
+};
 P.forEach(([z,t,s,lat,lon,n,d])=>{
   const k=t==='a'?34:26;
   L.marker([lat,lon],{title:n,alt:n,zIndexOffset:t==='a'?1000:0,icon:L.divIcon({className:'',iconSize:[k,k],html:`<div class="pin" style="width:${k}px;height:${k}px;background:${C[t]}">${s}</div>`})})
@@ -199,7 +221,7 @@ map.on('locationerror',e=>{
 });
 function show(v){
   follow=false;
-  map.fitBounds(P.filter(p=>p[0]===v).map(p=>[p[3],p[4]]),{padding:[35,35],animate:false});
+  map.fitBounds(P.filter(p=>p[0]===v).map(p=>[p[3],p[4]]),{paddingTopLeft:[35,60],paddingBottomRight:[35,35],animate:false});
   document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
 }
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
