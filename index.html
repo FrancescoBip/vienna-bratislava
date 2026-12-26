@@ -62,10 +62,9 @@
 
 <h2 class="maph">Mappa</h2>
 <div class="mapbox">
-<div class="bar" role="group" aria-label="Zona e tipo di mappa">
+<div class="bar" role="group" aria-label="Zona della mappa">
   <button data-v="vie" aria-pressed="true">Vienna</button>
   <button data-v="bts" aria-pressed="false">Bratislava</button>
-  <button id="topo" aria-pressed="false" title="Mappa topografica OpenTopoMap">Topo</button>
 </div>
 <div id="map" role="region" aria-label="Mappa di Vienna, Bratislava e dintorni"><noscript>La mappa richiede JavaScript.</noscript></div>
 <p id="gps" role="status"></p>
@@ -169,13 +168,7 @@ const P=[
 ];
 const map=L.map('map',{scrollWheelZoom:false});
 const OSM='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-const strade=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:OSM}).addTo(map);
-const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:19,maxNativeZoom:17,attribution:OSM+', SRTM | <a href="https://opentopomap.org">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC-BY-SA</a>)'});
-document.getElementById('topo').onclick=e=>{
-  const si=!map.hasLayer(topo);
-  map.removeLayer(si?strade:topo);map.addLayer(si?topo:strade);
-  e.currentTarget.setAttribute('aria-pressed',si);
-};
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:OSM}).addTo(map);
 P.forEach(([z,t,s,lat,lon,n,d])=>{
   const k=t==='a'?34:26;
   L.marker([lat,lon],{title:n,alt:n,zIndexOffset:t==='a'?1000:0,icon:L.divIcon({className:'',iconSize:[k,k],html:`<div class="pin" style="width:${k}px;height:${k}px;background:${C[t]}">${s}</div>`})})
