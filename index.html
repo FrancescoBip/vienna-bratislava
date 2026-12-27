@@ -159,6 +159,7 @@ const P=[
 ['bts','v','4',48.14258,17.10046,'Castello di Bratislava','Mer 30/12, mattina'],
 ['bts','v','5',48.14197,17.10488,'Cattedrale di San Martino','Mer 30/12, mattina'],
 ['bts','v','6',48.14336,17.11674,'Chiesa Blu','Mer 30/12, pomeriggio'],
+['bts','v','8',48.14684,17.12870,'Nivy centrum','Centro commerciale e autostazione. Mlynské nivy 5A'],
 ['bts','t','T',48.15879,17.10602,'Bratislava hlavná stanica','Stazione centrale'],
 ['','t','✈',48.17084,17.21004,'Aeroporto di Bratislava','Partenza ven 01/01, 13:00'],
 ['gite','v','7',48.17310,16.98036,'Castello di Devín','Mar 29/12, pomeriggio. Bus 29'],
@@ -166,7 +167,7 @@ const P=[
 ['gite','g','2',47.68350,17.63428,'Győr','Opzione 2'],
 ['gite','g','3',48.33572,17.30878,'Modra','Opzione 3']
 ];
-const map=L.map('map',{scrollWheelZoom:false});
+const map=L.map('map',{scrollWheelZoom:false,zoomSnap:.25});
 const OSM='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:OSM}).addTo(map);
 P.forEach(([z,t,s,lat,lon,n,d])=>{
@@ -214,7 +215,7 @@ map.on('locationerror',e=>{
 });
 function show(v){
   follow=false;
-  map.fitBounds(P.filter(p=>p[0]===v).map(p=>[p[3],p[4]]),{paddingTopLeft:[35,60],paddingBottomRight:[35,35],animate:false});
+  map.fitBounds(P.filter(p=>p[0]===v).map(p=>[p[3],p[4]]),{paddingTopLeft:[22,60],paddingBottomRight:[22,35],animate:false});
   document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
 }
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
